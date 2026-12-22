@@ -15,7 +15,7 @@ interface AuthProviderType {
   removeUserToken: () => void;
   isAuthenticated: boolean;
   saveCurrentuserInfo: (user: User) => void;
-  currentUser: User;
+  currentUser: User | null;
 }
 interface AuthProviderprops {
   children: ReactNode;

@@ -1,6 +1,4 @@
 import axios from "axios";
-import type { PostformData } from "../components/Posts/components/PostForm";
-
 const baseUrl = "https://route-posts.routemisr.com";
 const postsEndpoint = "posts";
 
@@ -24,7 +22,7 @@ export async function getSinglePost(token: string | null, postId: string) {
   });
 }
 
-export async function createPost(token: string | null, data: PostformData) {
+export async function createPost(token: string | null, data: FormData) {
   return await axios.request({
     url: "https://route-posts.routemisr.com/posts",
     method: "POST",

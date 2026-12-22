@@ -13,16 +13,16 @@ export interface CommentformData {
   image?: File;
 }
 export default function CommentForm({ postId }: CommentFormProps) {
-  const { handleSubmit } = useForm({
+  const { handleSubmit } = useForm<CommentformData>({
     defaultValues: {
       content: "",
-      image: null,
+      image: undefined,
     },
   });
   const { token, currentUser } = useAuth();
   const queryClient = useQueryClient();
-  const imgRef = useRef<HTMLInputElement | undefined>(undefined);
-  const contentRef = useRef<HTMLTextAreaElement | undefined>(undefined);
+  const imgRef = useRef<HTMLInputElement>(null);
+  const contentRef = useRef<HTMLTextAreaElement>(null);
 
   const [imagePreview, setImagePreview] = useState<string>("");
   const [image, setImage] = useState<File | undefined>(undefined);
@@ -60,8 +60,10 @@ export default function CommentForm({ postId }: CommentFormProps) {
   function onChangePhotoHandler() {
     if (imgRef.current) {
       const file = imgRef.current.files?.[0];
-      setImage(file);
-      setImagePreview(URL.createObjectURL(file));
+      if (file) {
+        setImage(file);
+        setImagePreview(URL.createObjectURL(file));
+      }
     }
   }
   function onRemoveImg() {
@@ -81,7 +83,7 @@ export default function CommentForm({ postId }: CommentFormProps) {
   return (
     <>
       <div className="container mx-auto bg-white rounded-2xl shadow-md p-4 border border-gray-100 font-sans">
-        <form onSubmit={handleSubmit(mutate)}>
+        <form onSubmit={handleSubmit(() => mutate())}>
           {/* Header: Profile Picture & Name */}
 
           <div className="flex items-center gap-3 mb-4">
@@ -103,7 +105,7 @@ export default function CommentForm({ postId }: CommentFormProps) {
             <textarea
               onChange={onChangeContentHandler}
               ref={contentRef}
-              placeholder={`What's on your mind, ${currentUser.name}`}
+              placeholder={`What's on your mind, ${currentUser?.name ?? ""}`}
               className="w-full resize-none rounded-xl border border-blue-400 p-3.5 text-gray-700 placeholder-gray-400 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all "
             ></textarea>
             <Button isIconOnly type="submit">

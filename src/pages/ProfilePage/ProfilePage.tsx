@@ -3,7 +3,7 @@ import ProfileInfo from "../../components/Profile/ProfileInfo";
 import Postlisting from "../../components/Profile/Postlisting";
 
 export default function ProfilePage() {
-  const { userId } = useParams();
+  const { userId = "" } = useParams();
   return (
     <>
       <div className="container mx-auto">

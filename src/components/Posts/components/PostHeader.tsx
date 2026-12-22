@@ -6,14 +6,13 @@ import { Link } from "react-router-dom";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { deletePost } from "../../../services/Post.service";
 import { useAuth } from "../../../context/AuthContext";
-import { isAxiosError } from "axios";
 
 interface PostCardProps {
   post: Post;
 }
 export default function PostHeader({ post }: PostCardProps) {
   const {
-    user: { name, photo, _id },
+    user: { name, photo },
     createdAt,
     privacy,
     _id: postId,
@@ -30,7 +29,7 @@ export default function PostHeader({ post }: PostCardProps) {
       queryClient.invalidateQueries({ queryKey: ["allPosts"] });
       queryClient.invalidateQueries({ queryKey: ["userPosts"] });
     },
-    onError: function (error) {
+    onError: function () {
       alert("Something Error");
     },
   });

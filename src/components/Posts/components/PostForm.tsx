@@ -36,10 +36,10 @@ export default function PostForm() {
   const postBodyRef = useRef<HTMLTextAreaElement | null>(null);
 
   // Use-Form:-
-  const { handleSubmit } = useForm({
+  const { handleSubmit } = useForm<PostformData>({
     defaultValues: {
       body: "",
-      image: null,
+      image: undefined,
     },
   });
 
@@ -54,8 +54,10 @@ export default function PostForm() {
   function onChangePhotoHandler() {
     if (postImgRef.current) {
       const file = postImgRef.current.files?.[0];
-      setPostImg(file);
-      setpreviewImg(URL.createObjectURL(file));
+      if (file) {
+        setPostImg(file);
+        setpreviewImg(URL.createObjectURL(file));
+      }
     }
   }
   function onRemovePhotoHandler() {
@@ -83,7 +85,7 @@ export default function PostForm() {
     }
   }
   // onSybmit functions:
-  async function onSubmit(data: PostformData) {
+  async function onSubmit() {
     const postForm = new FormData();
     if (postBody) {
       postForm.append("body", postBody);
@@ -92,7 +94,6 @@ export default function PostForm() {
       postForm.append("image", postImg);
     }
     return await createPost(token, postForm);
-    onCancelPostHandler();
   }
 
   const { mutate } = useMutation({
@@ -112,7 +113,7 @@ export default function PostForm() {
 
   return (
     <div className="container mx-auto bg-white rounded-2xl shadow-md p-4 border border-gray-100 font-sans">
-      <form onSubmit={handleSubmit(mutate)}>
+      <form onSubmit={handleSubmit(() => mutate())}>
         {/* Header: Profile Picture & Name */}
 
         <div className="flex items-center gap-3 mb-4">

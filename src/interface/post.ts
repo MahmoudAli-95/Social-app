@@ -1,4 +1,5 @@
 import type { ApiResponse } from "./ApiResponse";
+import type { Comment } from "./Comment";
 import type { User } from "./user";
 
 export interface Post {
